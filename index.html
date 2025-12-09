@@ -1,0 +1,522 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TechAccesorios MX — Conecta tu mundo</title>
+  <meta name="description" content="Tienda de accesorios tech: cables USB, cargadores, audífonos, fundas, micas y power banks. Imágenes de calidad, estilo elegante y contacto directo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --navy:#0b1f3a;
+      --navy-dark:#07152a;
+      --white:#ffffff;
+      --gray-100:#f2f4f7;
+      --gray-300:#d1d5db;
+      --gray-600:#6b7280;
+      --accent:#1e3a8a;
+      --accent-2:#4f46e5;
+      --shadow: 0 10px 30px rgba(11,31,58,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--white);color:var(--navy);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    /* Layout */
+    header{
+      position:sticky;top:0;z-index:50;
+      background:linear-gradient(0deg, rgba(11,31,58,.85), rgba(11,31,58,.95));
+      backdrop-filter:saturate(180%) blur(8px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      max-width:1200px;margin:0 auto;padding:14px 20px;
+      display:flex;align-items:center;justify-content:space-between;
+      color:var(--white)
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px
+    }
+    .logo{
+      width:42px;height:42px;border-radius:10px;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow:0 10px 20px rgba(79,70,229,.35);
+      position:relative;overflow:hidden
+    }
+    .logo::after{
+      content:"";
+      position:absolute;inset:0;
+      background:radial-gradient(transparent 40%, rgba(255,255,255,.25) 42%, transparent 60%);
+      animation:pulse 4s ease-in-out infinite
+    }
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+    nav ul{list-style:none;display:flex;gap:22px;margin:0;padding:0}
+    nav a{font-weight:600;opacity:.9}
+    nav a:hover{opacity:1}
+    /* Hero */
+    .hero{
+      position:relative;min-height:78vh;display:grid;place-items:center;
+      color:var(--white);
+      background:
+        linear-gradient(180deg, rgba(7,21,42,.85), rgba(7,21,42,.92)),
+        url('https://images.unsplash.com/photo-1618477247222-512b7d876cce?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat fixed;
+    }
+    .hero-inner{
+      max-width:1200px;margin:0 auto;padding:80px 20px;text-align:center
+    }
+    .kicker{color:var(--gray-300);font-weight:600;text-transform:uppercase;letter-spacing:.18em;margin-bottom:10px}
+    .title{
+      font-family:Poppins,Inter,system-ui; font-size:clamp(2.2rem, 5vw, 3.5rem);
+      line-height:1.1;margin:8px 0 10px;font-weight:800
+    }
+    .subtitle{color:#dbe4ff;max-width:800px;margin:0 auto 24px;font-size:clamp(1rem,2.5vw,1.25rem)}
+    .cta{
+      display:inline-flex;gap:14px;align-items:center;
+      background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:var(--white);padding:14px 20px;border-radius:10px;font-weight:700;box-shadow:var(--shadow)
+    }
+    .cta.secondary{
+      background:transparent;color:#dbe4ff;border:1px solid rgba(219,228,255,.3);box-shadow:none
+    }
+    .hero-badges{
+      margin-top:28px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap
+    }
+    .badge{
+      color:#dbe4ff;border:1px solid rgba(219,228,255,.25);border-radius:999px;padding:8px 14px;font-size:.9rem
+      ;backdrop-filter:blur(4px)
+      ;animation:float 6s ease-in-out infinite
+    }
+    .badge:nth-child(2){animation-delay:.8s}
+    .badge:nth-child(3){animation-delay:1.6s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+    /* Section */
+    section{padding:72px 20px}
+    .wrap{max-width:1200px;margin:0 auto}
+    .section-title{
+      font-family:Poppins,Inter; font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin:0 0 8px
+    }
+    .section-sub{color:var(--gray-600);max-width:800px;margin:0 0 28px;font-size:1rem}
+    /* Gallery */
+    .gallery-grid{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:18px
+    }
+    .card{
+      grid-column:span 4;background:var(--white);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);position:relative
+    }
+    @media (max-width:900px){ .card{grid-column:span 6} }
+    @media (max-width:600px){ .card{grid-column:span 12} }
+    .card-media{
+      position:relative;height:220px;overflow:hidden
+    }
+    .card-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s ease}
+    .card:hover .card-media img{transform:scale(1.08)}
+    .card-overlay{
+      position:absolute;inset:0;background:linear-gradient(180deg, transparent 50%, rgba(11,31,58,.65));
+    }
+    .card-body{padding:16px}
+    .card-title{font-weight:800;font-size:1.1rem;margin:0 0 6px}
+    .card-text{color:var(--gray-600);font-size:.95rem;margin:0 0 10px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{font-size:.8rem;border:1px solid var(--gray-300);color:var(--navy);border-radius:999px;padding:6px 10px;background:var(--gray-100)}
+    .motion{
+      position:absolute;bottom:12px;left:12px;background:rgba(255,255,255,.9);color:var(--navy);
+      font-weight:700;border-radius:999px;padding:6px 12px;font-size:.8rem;box-shadow:0 8px 16px rgba(0,0,0,.09);
+      animation:slideIn .8s ease both
+    }
+    @keyframes slideIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+    /* Contact */
+    .contact{
+      background:
+        linear-gradient(180deg, rgba(242,244,247,1), rgba(242,244,247,1)),
+        url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+    }
+    .contact-card{
+      background:var(--white);box-shadow:var(--shadow);border-radius:18px;padding:26px;display:grid;grid-template-columns:1.2fr .8fr;gap:22px
+    }
+    @media (max-width:800px){ .contact-card{grid-template-columns:1fr} }
+    .contact-cta{font-family:Poppins; font-weight:800;font-size:1.4rem;margin:0 0 10px}
+    .contact-text{color:var(--gray-600);margin:0 0 16px}
+    .phone{
+      display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg, var(--accent), var(--accent-2));
+      color:var(--white);padding:12px 16px;border-radius:12px;font-weight:800
+    }
+    .contact-media{
+      border-radius:14px;overflow:hidden;position:relative
+    }
+    .contact-media img{height:100%;width:100%;object-fit:cover;transform:scale(1.02)}
+    .shine{
+      position:absolute;inset:0;background:linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.18) 50%, rgba(255,255,255,0) 100%);
+      transform:translateX(-100%);animation:shine 4s ease-in-out infinite
+    }
+    @keyframes shine{0%{transform:translateX(-120%)}60%{transform:translateX(40%)}100%{transform:translateX(120%)}}
+    /* About */
+    .about{
+      background:linear-gradient(180deg, var(--navy), var(--navy-dark));color:var(--white)
+    }
+    .about .section-sub{color:#c8d3e8}
+    .team{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px
+    }
+    @media (max-width:900px){ .team{grid-template-columns:repeat(2,1fr)} }
+    @media (max-width:600px){ .team{grid-template-columns:1fr} }
+    .member{
+      background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+      border-radius:14px;padding:16px
+    }
+    .avatar{
+      height:160px;border-radius:12px;overflow:hidden;margin-bottom:10px;position:relative
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+    .member-name{font-weight:800;margin:6px 0 4px}
+    .member-role{color:#a7b6d3;font-size:.95rem;margin:0 0 10px}
+    .member-tag{display:inline-block;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 10px;font-size:.8rem;color:#e6edff}
+    /* Footer */
+    footer{padding:28px 20px;background:var(--navy-dark);color:#b9c6db}
+    .footer-wrap{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .foot-small{font-size:.9rem}
+    /* Reveal on scroll */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>TechAccesorios MX</span>
+      </div>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#galeria">Imágenes</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#quienes-somos">Quiénes somos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero / Inicio -->
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <p class="kicker">Accesorios tech premium</p>
+      <h1 class="title">Conecta tu mundo con calidad y estilo</h1>
+      <p class="subtitle">Cables USB, cargadores, audífonos, fundas, micas y power banks seleccionados para rendimiento confiable, diseño elegante y precio justo.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="cta" href="#galeria">Ver imágenes y modelos</a>
+        <a class="cta secondary" href="#contacto">Cotizar ahora</a>
+      </div>
+      <div class="hero-badges">
+        <span class="badge">Calidad garantizada</span>
+        <span class="badge">Imágenes reales de producto</span>
+        <span class="badge">Entrega rápida</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería (en lugar de productos/servicios: más imágenes) -->
+  <section id="galeria" class="wrap">
+    <h2 class="section-title">Imágenes destacadas de nuestros accesorios</h2>
+    <p class="section-sub">Explora modelos actuales con acabados premium. Poco texto, visual claro y todo bien ordenado para elegir rápido.</p>
+
+    <div class="gallery-grid">
+      <!-- Cables USB (imagen ULINE) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://img.uline.com/is/image/uline/H-2553-MX?$Mobile_Zoom$" alt="Cables USB con empaque profesional" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Movimiento suave</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cables USB</h3>
+          <p class="card-text">Carga estable y transferencia rápida. Conectores reforzados y recubrimiento trenzado.</p>
+          <div class="chips">
+            <span class="chip">USB‑C</span>
+            <span class="chip">Lightning</span>
+            <span class="chip">Micro‑USB</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cable reforzado (imagen Cloudflare) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://imagedelivery.net/wExMwKP1304LY2ReXCyTPg/e152876b-81a0-460f-e7de-9c49cd5d7100/w=500,h=500,fit=crop" alt="Cable reforzado con conector metálico" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Animación al entrar</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cable reforzado</h3>
+          <p class="card-text">Conector metálico y alivio de tensión para evitar roturas. Perfecto para uso intensivo.</p>
+          <div class="chips">
+            <span class="chip">2 m</span>
+            <span class="chip">Carga rápida</span>
+            <span class="chip">Garantía</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cable adicional (imagen Amazon) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://m.media-amazon.com/images/I/51C0l6Sw5ML._AC_UF1000,1000_QL80_.jpg" alt="Cable USB universal de alta calidad" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Detalle premium</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cable universal</h3>
+          <p class="card-text">Materiales resistentes y conectores precisos para mejor desempeño diario.</p>
+          <div class="chips">
+            <span class="chip">USB‑A/USB‑C</span>
+            <span class="chip">Trenzado</span>
+            <span class="chip">Durable</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cargador de pared -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1621333255054-b2c4c2ff42f4?q=80&w=1200&auto=format&fit=crop" alt="Cargador de pared USB minimalista" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Suave y elegante</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cargador de pared</h3>
+          <p class="card-text">Compacto y potente. Compatible con PD y QC para llegar al 100% en menos tiempo.</p>
+          <div class="chips">
+            <span class="chip">PD</span>
+            <span class="chip">QC 3.0</span>
+            <span class="chip">2 puertos</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Cargadores duales (imagen Steren) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://cadtoner.com.mx/15925-large_default/cargador-doble-de-36-w-usb-quick-charge-y-usb-c-power-delivery-marca-steren.jpg" alt="Cargador dual USB + USB-C con carga rápida" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Hover dinámico</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Cargadores duales</h3>
+          <p class="card-text">Más puertos, menos esperas. Ideal para viajes, oficina y uso familiar.</p>
+          <div class="chips">
+            <span class="chip">Dual USB/USB‑C</span>
+            <span class="chip">QC / PD</span>
+            <span class="chip">Protección</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Audífonos inalámbricos (imagen MacStore) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://macstoreonline.com.mx/img/sku/accapp747_FZ.jpg" alt="Audífonos inalámbricos compactos" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Transición</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Audífonos</h3>
+          <p class="card-text">Sonido limpio y ajuste cómodo. Perfectos para música, llamadas y deporte.</p>
+          <div class="chips">
+            <span class="chip">Bluetooth</span>
+            <span class="chip">Batería larga</span>
+            <span class="chip">Micrófono</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Over‑ear (imagen Amazon) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://m.media-amazon.com/images/I/613GeRd+1WL.jpg" alt="Audífonos over‑ear premium con almohadillas suaves" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Efecto visual</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Over‑ear premium</h3>
+          <p class="card-text">Aislamiento superior y materiales suaves para sesiones largas sin fatiga.</p>
+          <div class="chips">
+            <span class="chip">Hi‑Fi</span>
+            <span class="chip">Confort</span>
+            <span class="chip">Plegables</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fundas (imagen Deled) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://deled.mx/cdn/shop/files/123_0cdaed94-c110-4e30-ad35-0609bfd1e1f5.jpg?v=1696532819" alt="Fundas para smartphone en colores sobrios" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Minimal</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Fundas para smartphone</h3>
+          <p class="card-text">Protección sin volumen extra. Colores sobrios y agarre cómodo para tu día a día.</p>
+          <div class="chips">
+            <span class="chip">Antigolpes</span>
+            <span class="chip">Slim</span>
+            <span class="chip">Grip</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Micas (imagen MercadoLibre) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_845171-MLM80020303687_102024-O.webp" alt="Mica protectora de vidrio templado para smartphone" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Nitidez</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Micas de vidrio templado</h3>
+          <p class="card-text">Alta transparencia y recubrimiento oleofóbico para menor suciedad y rayones.</p>
+          <div class="chips">
+            <span class="chip">9H</span>
+            <span class="chip">Anti‑huellas</span>
+            <span class="chip">Full cover</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Power bank (imagen Amazon) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://m.media-amazon.com/images/I/51hnrI3KgIL._AC_UF894,1000_QL80_.jpg" alt="Power bank compacto sobre escritorio" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Energía móvil</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Power bank compacto</h3>
+          <p class="card-text">Capacidad ideal para viajes y jornadas largas. Carga segura con indicadores claros.</p>
+          <div class="chips">
+            <span class="chip">10,000 mAh</span>
+            <span class="chip">USB‑C</span>
+            <span class="chip">PD</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Alta capacidad (imagen Amazon) -->
+      <article class="card reveal">
+        <div class="card-media">
+          <img src="https://m.media-amazon.com/images/I/61Xo---vl7L._AC_UF894,1000_QL80_.jpg" alt="Power bank de alta capacidad con múltiples puertos" loading="lazy">
+          <div class="card-overlay"></div>
+          <span class="motion">Listo para todo</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Alta capacidad</h3>
+          <p class="card-text">Varios puertos y materiales resistentes. Ideal para trabajo en campo y viajes largos.</p>
+          <div class="chips">
+            <span class="chip">20,000 mAh</span>
+            <span class="chip">2–3 puertos</span>
+            <span class="chip">Seguro</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <h2 class="section-title">Nuestro contacto</h2>
+      <p class="section-sub">Atención directa y respuesta rápida. Estilo claro y elegante en blanco, gris y azul marino.</p>
+      <div class="contact-card reveal">
+        <div>
+          <p class="contact-cta">Tu siguiente upgrade empieza aquí.</p>
+          <p class="contact-text">Escríbenos o llámanos para cotizar y asegurar el accesorio perfecto. Precios justos, calidad de verdad.</p>
+          <a class="phone" href="tel:+525579843212" aria-label="Llamar al 5579843212">
+            <span>📞</span> 5579843212
+          </a>
+          <p class="contact-text" style="margin-top:14px;font-weight:600">Compra con confianza: probamos cada pieza para que solo te llegue lo mejor.</p>
+        </div>
+        <div class="contact-media">
+          <img src="https://images.unsplash.com/photo-1520607162513-777ae4b3a2ba?q=80&w=1200&auto=format&fit=crop" alt="Mostrador de tienda tech con accesorios ordenados y cajas de productos" loading="lazy">
+          <div class="shine" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiénes somos -->
+  <section id="quienes-somos" class="about">
+    <div class="wrap">
+      <h2 class="section-title">Quiénes somos</h2>
+      <p class="section-sub">Personas reales, soluciones reales para tu vida digital. Nos enfocamos en calidad, servicio y selección inteligente.</p>
+      <div class="team">
+        <div class="member reveal">
+          <div class="avatar">
+            <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=800&auto=format&fit=crop" alt="Retrato profesional" loading="lazy">
+          </div>
+          <p class="member-name">Leonardo Espinoza Hernández</p>
+          <p class="member-role">Experto en accesorios y compatibilidad</p>
+          <span class="member-tag">Calidad ante todo</span>
+        </div>
+        <div class="member reveal">
+          <div class="avatar">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop" alt="Retrato profesional" loading="lazy">
+          </div>
+          <p class="member-name">Valentina Domínguez Santos</p>
+          <p class="member-role">Curaduría de producto y experiencia</p>
+          <span class="member-tag">Elegancia funcional</span>
+        </div>
+        <div class="member reveal">
+          <div class="avatar">
+            <img src="https://images.unsplash.com/photo-1546525848-3ce03ca516f6?q=80&w=800&auto=format&fit=crop" alt="Retrato profesional" loading="lazy">
+          </div>
+          <p class="member-name">Mayte Inocente Rodriguez</p>
+          <p class="member-role">Atención al cliente y logística</p>
+          <span class="member-tag">Entrega puntual</span>
+        </div>
+        <div class="member reveal">
+          <div class="avatar">
+            <img src="https://images.unsplash.com/photo-1544005313-7b17f8bf58fe?q=80&w=800&auto=format&fit=crop" alt="Retrato profesional" loading="lazy">
+          </div>
+          <p class="member-name">Diana Romero Meza</p>
+          <p class="member-role">Imagen y comunicación</p>
+          <span class="member-tag">Claridad y confianza</span>
+        </div>
+      </div>
+      <div style="margin-top:22px">
+        <p style="font-weight:800;font-family:Poppins;font-size:1.2rem">Frase:</p>
+        <blockquote style="margin:0;color:#e6edff;border-left:3px solid rgba(255,255,255,.3);padding-left:12px">
+          Elegimos lo que usamos nosotros: accesorios que elevan tu día, no te fallan y se ven increíbles.
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-wrap">
+      <p class="foot-small">© TechAccesorios MX — Calidad, estilo y servicio.</p>
+      <p class="foot-small">Texcoco, MEX • Blanco • Gris • Azul marino</p>
+    </div>
+  </footer>
+
+  <script>
+    // Revelar tarjetas con movimiento al hacer scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    },{threshold:.15});
+    reveals.forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
+```
